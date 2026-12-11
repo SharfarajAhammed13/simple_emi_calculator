@@ -7,10 +7,17 @@ type Props = {
 	label: string;
 	error?: string;
 	registration: UseFormRegisterReturn;
+	hint?: string;
 	onClear: () => void;
 };
 
-export function NumberField({ label, error, registration, onClear }: Props) {
+export function NumberField({
+	label,
+	error,
+	registration,
+	hint,
+	onClear,
+}: Props) {
 	const id = registration.name;
 
 	return (
@@ -25,7 +32,9 @@ export function NumberField({ label, error, registration, onClear }: Props) {
 					inputMode="decimal"
 					className="pr-10"
 					aria-invalid={!!error}
-					aria-describedby={error ? `${id}-error` : undefined}
+					aria-describedby={
+						error ? `${id}-error` : hint ? `${id}-hint` : undefined
+					}
 					onWheel={(e) => e.currentTarget.blur()}
 					onKeyDown={(e) => {
 						if (["-", "+", "e", "E"].includes(e.key)) e.preventDefault();
@@ -43,6 +52,14 @@ export function NumberField({ label, error, registration, onClear }: Props) {
 					✕
 				</Button>
 			</div>
+			{hint && !error && (
+				<p
+					id={`${id}-hint`}
+					className="text-sm text-muted-foreground first-letter:uppercase"
+				>
+					{hint}
+				</p>
+			)}
 			{error && (
 				<p id={`${id}-error`} role="alert" className="text-sm text-red-600">
 					{error}
