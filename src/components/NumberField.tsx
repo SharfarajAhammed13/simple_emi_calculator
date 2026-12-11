@@ -26,9 +26,13 @@ export function NumberField({ label, error, registration }: Props) {
 				}}
 				{...registration}
 				inputMode="decimal"
-aria-describedby={error ? `${id}-error` : undefined}
+				aria-describedby={error ? `${id}-error` : undefined}
 			/>
-			{error && <p id={`${id}-error`} role="alert" className="text-sm text-red-600">{error}</p>}
+			{error && (
+				<p id={`${id}-error`} role="alert" className="text-sm text-red-600">
+					{error}
+				</p>
+			)}
 		</div>
 	);
 }

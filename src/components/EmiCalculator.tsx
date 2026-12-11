@@ -37,7 +37,9 @@ export function EmiCalculator() {
 	return (
 		<Card className="w-full max-w-md">
 			<CardHeader>
-				<CardTitle>Loan EMI calculator</CardTitle>
+				<CardTitle>
+					<h1>Loan EMI calculator</h1>
+				</CardTitle>
 			</CardHeader>
 			<CardContent className="space-y-4">
 				{/* Editing any input clears the old result */}
@@ -61,16 +63,18 @@ export function EmiCalculator() {
 				</form>
 
 				{result && (
-					<dl className="grid grid-cols-2 gap-2">
-						<dt>Monthly EMI</dt>
-						<dd className="text-right font-semibold">
-							{currency.format(result.emi)}
-						</dd>
-						<dt>Total interest</dt>
-						<dd className="text-right font-semibold">
-							{currency.format(result.totalInterest)}
-						</dd>
-					</dl>
+					<div aria-live="polite">
+						<dl className="grid grid-cols-2 gap-2">
+							<dt>Monthly EMI</dt>
+							<dd className="text-right font-semibold">
+								{currency.format(result.emi)}
+							</dd>
+							<dt>Total interest</dt>
+							<dd className="text-right font-semibold">
+								{currency.format(result.totalInterest)}
+							</dd>
+						</dl>
+					</div>
 				)}
 			</CardContent>
 		</Card>
