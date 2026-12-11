@@ -1,4 +1,8 @@
-export function calculateEmi(amount: number, annualRate: number, months: number) {
+export function calculateEmi(
+	amount: number,
+	annualRate: number,
+	months: number,
+) {
 	const r = annualRate / 12 / 100;
 
 	// At 0% the formula divides by zero, so split the amount evenly

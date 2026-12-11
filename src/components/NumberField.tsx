@@ -18,14 +18,17 @@ export function NumberField({ label, error, registration }: Props) {
 				id={id}
 				type="number"
 				step="any"
+				min={0}
 				aria-invalid={!!error}
+				onWheel={(e) => e.currentTarget.blur()}
+				onKeyDown={(e) => {
+					if (["-", "+", "e", "E"].includes(e.key)) e.preventDefault();
+				}}
 				{...registration}
+				inputMode="decimal"
+aria-describedby={error ? `${id}-error` : undefined}
 			/>
-			{error && (
-				<p role="alert" className="text-sm text-red-600">
-					{error}
-				</p>
-			)}
+			{error && <p id={`${id}-error`} role="alert" className="text-sm text-red-600">{error}</p>}
 		</div>
 	);
 }
