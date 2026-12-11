@@ -30,7 +30,7 @@ export function NumberField({
 					step="any"
 					min={0}
 					inputMode="decimal"
-					className="pr-10"
+					className="pr-10 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
 					aria-invalid={!!error}
 					aria-describedby={
 						error ? `${id}-error` : hint ? `${id}-hint` : undefined
